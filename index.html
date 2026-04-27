@@ -3,174 +3,164 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GB KURIR – Ojek Online Bukittinggi</title>
+<title>GB KURIR – Bukittinggi</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 
 <style>
 :root{
-  --neon:#00ff88;
-  --bg:#050810;
-  --card:#0d1425;
+--neon:#00ff88;
+--bg:#050810;
+--text:#e8f0fe;
 }
 
 body{
-  margin:0;
-  font-family:'Inter',sans-serif;
-  background:var(--bg);
-  color:#fff;
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:'Rajdhani',sans-serif;
+overflow-x:hidden;
 }
 
-.container{
-  max-width:1100px;
-  margin:auto;
-  padding:20px;
+/* NAV */
+nav{
+display:flex;
+justify-content:space-between;
+padding:20px;
+position:fixed;
+width:100%;
+z-index:10;
+background:rgba(0,0,0,0.6);
+backdrop-filter:blur(10px);
+}
+
+.nav-logo{
+font-family:'Orbitron';
+color:var(--neon);
+letter-spacing:3px;
+}
+
+.nav-btn{
+background:var(--neon);
+color:#000;
+padding:10px 20px;
+border-radius:6px;
+font-weight:700;
+text-decoration:none;
 }
 
 /* HERO */
 .hero{
-  text-align:center;
-  padding:100px 20px;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+text-align:center;
+padding-top:80px;
 }
 
-.title{
-  font-family:'Orbitron';
-  font-size:42px;
-  color:var(--neon);
+h1{
+font-family:'Orbitron';
+font-size:40px;
 }
 
-.btn{
-  display:inline-block;
-  margin-top:25px;
-  padding:18px 40px;
-  background:var(--neon);
-  color:#000;
-  font-weight:bold;
-  border-radius:8px;
-  text-decoration:none;
-  box-shadow:0 0 30px rgba(0,255,136,0.6);
+p{
+color:#8a9bbf;
+max-width:300px;
 }
 
-/* SECTION */
-.section{
-  padding:60px 20px;
-  text-align:center;
+/* MOTOR */
+.motor-area{
+position:relative;
+width:100%;
+height:200px;
+overflow:hidden;
+margin-top:40px;
 }
 
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:15px;
+.motor{
+position:absolute;
+left:-150px;
+width:120px;
 }
 
-.card{
-  background:var(--card);
-  padding:20px;
-  border-radius:10px;
+/* SPEED LINE */
+.speed{
+position:absolute;
+bottom:40px;
+left:0;
+width:100%;
+height:3px;
+background:linear-gradient(90deg,transparent,var(--neon));
+animation:speed 0.5s linear infinite;
+opacity:0.3;
 }
 
-/* FORM */
-.form{
-  max-width:400px;
-  margin:auto;
-  display:flex;
-  flex-direction:column;
-  gap:12px;
+@keyframes speed{
+0%{transform:translateX(0)}
+100%{transform:translateX(200px)}
 }
 
-input, select{
-  padding:12px;
-  border-radius:6px;
-  border:none;
-}
-
-/* WA FLOAT */
-.wa{
-  position:fixed;
-  bottom:20px;
-  right:20px;
-  background:#25D366;
-  padding:15px;
-  border-radius:50%;
-  color:#fff;
-  text-decoration:none;
+/* BUTTON */
+.cta{
+margin-top:30px;
+background:var(--neon);
+color:#000;
+padding:15px 30px;
+border-radius:8px;
+font-weight:700;
+text-decoration:none;
+display:inline-block;
 }
 </style>
 </head>
 
 <body>
 
-<!-- HERO -->
-<div class="hero">
-  <h1 class="title">GB KURIR ⚡</h1>
-  <p>Ojek Online Bukittinggi</p>
-  <a class="btn" href="#order">ORDER SEKARANG</a>
+<nav>
+<div class="nav-logo">GB KURIR</div>
+<a href="https://wa.me/6282372180397" class="nav-btn">ORDER</a>
+</nav>
+
+<section class="hero">
+<h1>GB KURIR<br><span style="color:var(--neon)">BUKITTINGGI</span></h1>
+<p>Driver standby. Klik langsung jalan. Tanpa ribet.</p>
+
+<div class="motor-area">
+<div class="speed"></div>
+
+<svg class="motor" viewBox="0 0 200 100">
+<circle class="wheel" cx="50" cy="70" r="20" stroke="#00ff88" stroke-width="4" fill="none"/>
+<circle class="wheel" cx="150" cy="70" r="20" stroke="#00ff88" stroke-width="4" fill="none"/>
+<rect x="40" y="40" width="120" height="20" fill="#00ff88"/>
+</svg>
+
 </div>
 
-<!-- KEUNGGULAN -->
-<div class="section">
-  <h2>Kenapa Pilih Kami?</h2>
-  <div class="cards">
-    <div class="card">⚡ Respon Cepat</div>
-    <div class="card">💸 Harga Murah</div>
-    <div class="card">📍 Area Luas</div>
-  </div>
-</div>
-
-<!-- HARGA -->
-<div class="section">
-  <h2>Promo Hari Ini</h2>
-  <h1 style="color:#00ff88;">MULAI 10K</h1>
-</div>
-
-<!-- FORM ORDER -->
-<div class="section" id="order">
-  <h2>Order Sekarang</h2>
-
-  <div class="form">
-    <input type="text" id="nama" placeholder="Nama">
-    <input type="text" id="pickup" placeholder="Lokasi Jemput">
-    <input type="text" id="tujuan" placeholder="Tujuan">
-    <select id="layanan">
-      <option>Ojek</option>
-      <option>Antar Barang</option>
-      <option>Belanja</option>
-    </select>
-
-    <button class="btn" onclick="kirimWA()">KIRIM ORDER</button>
-  </div>
-</div>
-
-<!-- TESTI -->
-<div class="section">
-  <h2>Testimoni</h2>
-  <p>"Cepat banget!" ⭐⭐⭐⭐⭐</p>
-  <p>"Driver ramah!" ⭐⭐⭐⭐⭐</p>
-</div>
-
-<!-- WA FLOAT -->
-<a class="wa" href="https://wa.me/6282372180397">💬</a>
+<a href="https://wa.me/6282372180397" class="cta">CHAT SEKARANG ⚡</a>
+</section>
 
 <script>
-function kirimWA(){
-  let nama = document.getElementById("nama").value;
-  let pickup = document.getElementById("pickup").value;
-  let tujuan = document.getElementById("tujuan").value;
-  let layanan = document.getElementById("layanan").value;
 
-  let pesan = `Halo GB Kurir!%0A
-Nama: ${nama}%0A
-Jemput: ${pickup}%0A
-Tujuan: ${tujuan}%0A
-Layanan: ${layanan}`;
+// MOTOR JALAN
+gsap.to(".motor",{
+x:window.innerWidth+200,
+duration:3,
+repeat:-1,
+ease:"linear"
+});
 
-  window.open(`https://wa.me/6282372180397?text=${pesan}`);
-}
+// RODA MUTER
+gsap.to(".wheel",{
+rotation:360,
+transformOrigin:"center",
+duration:0.5,
+repeat:-1,
+ease:"linear"
+});
 
-/* ANIMASI */
-gsap.from(".title",{y:-50,opacity:0,duration:1});
-gsap.from(".card",{y:50,opacity:0,stagger:0.2});
 </script>
 
 </body>
